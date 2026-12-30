@@ -1,0 +1,39 @@
+<!--
+ GAME: LIFE IN KAMPUNG
+ DEVELOPER: FACHRI HIDAYATULLAH
+ TECHNOLOGY: THREE.JS
+ PLATFORM: WEB
+-->
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>LIFE IN KAMPUNG</title><style>
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+body{overflow:hidden;font-family:system-ui,sans-serif;background:#173d2a;color:#fff;touch-action:none}
+canvas{display:block}[hidden]{display:none!important}
+button{font:600 15px system-ui;border:0;border-radius:10px;padding:12px 18px;background:#fff;color:#2b1d10;cursor:pointer}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#1f5c3a,#173d2a 60%,#5a3d22);text-align:center;padding:20px;z-index:5;overflow:auto}
+h1{font:800 clamp(30px,8vw,64px) Georgia,serif}
+.dev{letter-spacing:.08em;font-size:13px;line-height:1.7}
+#splash{animation:f 3s both;z-index:9}@keyframes f{0%,100%{opacity:0}25%,75%{opacity:1}}
+progress{width:min(320px,80vw);accent-color:#8fd16a}
+#menu button{width:220px}
+#hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;background:#173d2acc;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.6}
+#map{position:fixed;top:8px;right:8px;border:2px solid #fff;border-radius:10px;background:#4f7f3a}
+#joy{position:fixed;left:20px;bottom:24px;width:120px;height:120px;border-radius:50%;background:#fff3;touch-action:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffc;pointer-events:none}
+#btns{position:fixed;right:14px;bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#btns button{opacity:.85;min-width:76px}
+#msg{position:fixed;left:50%;bottom:165px;transform:translateX(-50%);background:#2b1d10dd;padding:10px 14px;border-radius:10px;width:max-content;max-width:90vw;text-align:center}
+#panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b1d10;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;width:min(320px,92vw);max-height:80vh;overflow:auto;z-index:6}
+#panel button{background:#e5efdc}
+#brand{position:fixed;bottom:3px;left:50%;transform:translateX(-50%);font-size:10px;opacity:.6;pointer-events:none}
+</style></head><body>
+<div id="splash" class="screen"><h1>LIFE IN KAMPUNG</h1><p class="dev">DEVELOPED BY<br><b>FACHRI HIDAYATULLAH</b></p></div>
+<div id="load" class="screen"><h1>LIFE IN KAMPUNG</h1><p class="dev">CREATED BY FACHRI HIDAYATULLAH</p><progress id="bar" max="1" value="0"></progress></div>
+<div id="menu" class="screen" hidden><h1>LIFE IN KAMPUNG</h1><button id="play">PLAY</button><button id="set">SETTINGS</button><button id="about">ABOUT</button><p class="dev">DEVELOPED BY<br><b>FACHRI HIDAYATULLAH</b></p></div>
+<div id="game" hidden><div id="hud"></div><canvas id="map" width="110" height="110"></canvas><div id="msg" hidden></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="btns"><button id="run">Lari</button><button id="jump">Lompat</button><button id="act">Interaksi</button><button id="cam">Kamera</button><button id="inv">Tas</button><button id="home">Menu</button></div>
+<div id="brand">FACHRI HIDAYATULLAH</div></div>
+<div id="panel" hidden></div>
+<script type="module" src="/src/main.js"></script></body></html>
